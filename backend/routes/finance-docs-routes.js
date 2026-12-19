@@ -1,0 +1,13 @@
+import {Router} from 'express';
+import {body,param,query} from 'express-validator';
+import {requireAuth,requireRole} from '../middleware/auth.js';
+import {validate} from '../middleware/validate.js';
+import {documentUpload} from '../middleware/document-upload.js';
+import {listTransactions,createTransaction,updateTransaction,deleteTransaction,listDocuments,uploadDocument,downloadDocument,deleteDocument,reportsOverview} from '../controllers/finance-docs-controller.js';
+const r=Router();r.use(requireAuth,requireRole('admin','editor'));
+r.get('/finance',listTransactions);
+r.post('/finance',[body('type').isIn(['income','expense','refund','commission']),body('description').trim().notEmpty().isLength({max:500}),body('amount').isFloat({gt:0}),body('transactionDate').isISO8601(),body('status').optional().isIn(['paid','pending','cancelled'])],validate,createTransaction);
+r.patch('/finance/:id',[param('id').isMongoId()],validate,updateTransaction);r.delete('/finance/:id',[param('id').isMongoId()],validate,deleteTransaction);
+r.get('/documents',listDocuments);r.post('/documents/upload',documentUpload.single('file'),uploadDocument);r.get('/documents/:id/download',[param('id').isMongoId()],validate,downloadDocument);r.delete('/documents/:id',[param('id').isMongoId()],validate,deleteDocument);
+r.get('/reports/overview',reportsOverview);
+export default r;

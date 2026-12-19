@@ -1,0 +1,10 @@
+{
+  "name": "Akash NextGen IT",
+  "short_name": "Akash NextGen IT",
+  "description": "Business websites, custom software, AI solutions and final year project support.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#07102A",
+  "theme_color": "#07102A",
+  "icons": [{ "src": "logo-256.png", "sizes": "256x256", "type": "image/png" }]
+}

@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin-portal
+Disallow: /api/
+
+Sitemap: https://akashnextgenit.vercel.app/sitemap.xml

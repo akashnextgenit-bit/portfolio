@@ -1,0 +1,10 @@
+import {Router} from 'express';
+import {body,param} from 'express-validator';
+import {requireAuth,requireRole} from '../middleware/auth.js';
+import {validate} from '../middleware/validate.js';
+import {listProjects,createProject,updateProject,deleteProject,listProposals,createProposal,updateProposal,deleteProposal,listPartnerships,createPartnership,updatePartnership,deletePartnership} from '../controllers/business-ops-controller.js';
+const r=Router();r.use(requireAuth,requireRole('admin','editor'));
+r.get('/projects',listProjects);r.post('/projects',[body('name').trim().isLength({min:1,max:180}),body('status').optional().isIn(['planning','design','development','testing','review','deployment','completed','on_hold']),body('progress').optional().isInt({min:0,max:100})],validate,createProject);r.patch('/projects/:id',[param('id').isMongoId()],validate,updateProject);r.delete('/projects/:id',param('id').isMongoId(),validate,deleteProject);
+r.get('/proposals',listProposals);r.post('/proposals',[body('clientName').trim().notEmpty(),body('title').trim().notEmpty(),body('scope').trim().notEmpty(),body('amount').optional().isFloat({min:0}),body('advancePercent').optional().isFloat({min:0,max:100})],validate,createProposal);r.patch('/proposals/:id',param('id').isMongoId(),validate,updateProposal);r.delete('/proposals/:id',param('id').isMongoId(),validate,deleteProposal);
+r.get('/partnerships',listPartnerships);r.post('/partnerships',[body('agencyName').trim().notEmpty(),body('commissionPercent').optional().isFloat({min:0,max:100})],validate,createPartnership);r.patch('/partnerships/:id',param('id').isMongoId(),validate,updatePartnership);r.delete('/partnerships/:id',param('id').isMongoId(),validate,deletePartnership);
+export default r;

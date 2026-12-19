@@ -1,0 +1,19 @@
+:root{--t-fast:150ms;--t-base:240ms;--t-slow:600ms;--ease-out:cubic-bezier(.2,.8,.2,1);--ease-inout:cubic-bezier(.65,0,.35,1);--stagger:80ms}
+/* hidden states apply only when JS has added .js, so content never depends on JS */
+.js [data-reveal]{opacity:0;transform:translateY(16px);transition:opacity var(--t-slow) var(--ease-out),transform var(--t-slow) var(--ease-out);transition-delay:calc(var(--i,0)*var(--stagger))}
+.js [data-reveal].is-in{opacity:1;transform:none}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}}
+.hero-enter>*{animation:rise 700ms var(--ease-out) both;animation-delay:calc(var(--i,0)*90ms)}
+@keyframes line{from{clip-path:inset(0 0 100% 0);transform:translateY(.4em)}}
+.text-reveal>span{display:block;animation:line 800ms var(--ease-out) both;animation-delay:calc(var(--i,0)*100ms)}
+@keyframes float{50%{transform:translateY(-8px)}}.float{animation:float 7s ease-in-out infinite}
+@keyframes drift{to{background-position:48px 48px}}.grid-drift{background-image:radial-gradient(rgb(111 168 255/.18) 1px,transparent 1px);background-size:48px 48px;animation:drift 24s linear infinite}
+.is-paused,.is-paused *{animation-play-state:paused!important}
+.media{overflow:hidden;border-radius:var(--r-media)}.media img{transition:transform var(--t-slow) var(--ease-out)}.media:hover img{transform:scale(1.03)}
+.nav-link{background:var(--grad-gold) left bottom/0 2px no-repeat;transition:background-size var(--t-base) var(--ease-out)}.nav-link:hover,.nav-link:focus-visible,.nav-link[aria-current]{background-size:100% 2px}
+.btn{transition:background-color var(--t-fast),transform var(--t-fast)}.btn:active{transform:translateY(1px)}
+.timeline-line{transform-origin:top;transform:scaleY(var(--progress,1));background:var(--grad-gold)}
+details .answer{transition:opacity var(--t-base) var(--ease-out)}details:not([open]) .answer{opacity:0}
+details{interpolate-size:allow-keywords}details::details-content{block-size:0;overflow:clip;transition:block-size var(--t-base) var(--ease-inout),content-visibility var(--t-base) allow-discrete}details[open]::details-content{block-size:auto}
+@view-transition{navigation:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after,::details-content{animation:none!important;transition:none!important}.js [data-reveal]{opacity:1;transform:none}@view-transition{navigation:none}}

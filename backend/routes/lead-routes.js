@@ -1,0 +1,18 @@
+import { Router } from 'express';
+import { body, param } from 'express-validator';
+import multer from 'multer';
+import { requireAuth, requireRole } from '../middleware/auth.js';
+import { validate } from '../middleware/validate.js';
+import { createLead, deleteLead, exportLeads, importLeads, leadStats, listLeads, updateLead } from '../controllers/lead-controller.js';
+const router=Router();
+const upload=multer({storage:multer.memoryStorage(),limits:{fileSize:2*1024*1024},fileFilter:(req,file,cb)=>cb(null,/\.csv$/i.test(file.originalname)||file.mimetype==='text/csv')});
+const id=[param('id').isMongoId()];
+router.use(requireAuth,requireRole('admin','editor'));
+router.get('/stats',leadStats);
+router.get('/export',exportLeads);
+router.post('/import',upload.single('file'),importLeads);
+router.get('/',listLeads);
+router.post('/',body('businessName').trim().isLength({min:2,max:180}),validate,createLead);
+router.patch('/:id',[...id,body('businessName').optional().trim().isLength({min:2,max:180}),body('status').optional().isIn(['new','researched','qualified','contacted','reply_received','interested','meeting_scheduled','proposal_sent','negotiation','won','lost','not_interested']),body('priority').optional().isIn(['high','medium','low'])],validate,updateLead);
+router.delete('/:id',id,validate,deleteLead);
+export default router;

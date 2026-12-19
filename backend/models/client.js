@@ -1,0 +1,7 @@
+import mongoose from 'mongoose';
+const clientSchema = new mongoose.Schema({
+  clientId:{type:String,unique:true,index:true}, lead:{type:mongoose.Schema.Types.ObjectId,ref:'Lead',unique:true,sparse:true,index:true},
+  businessName:{type:String,required:true,trim:true,maxlength:180},contactPerson:{type:String,trim:true,maxlength:120,default:''},industry:{type:String,trim:true,maxlength:100,default:''},city:{type:String,trim:true,maxlength:100,default:''},state:{type:String,trim:true,maxlength:100,default:''},email:{type:String,trim:true,lowercase:true,maxlength:254,default:''},phone:{type:String,trim:true,maxlength:30,default:''},whatsapp:{type:String,trim:true,maxlength:30,default:''},website:{type:String,trim:true,maxlength:500,default:''},services:[{type:String,trim:true,maxlength:160}],contractValue:{type:Number,min:0,default:0},advancePayment:{type:Number,min:0,default:0},remainingPayment:{type:Number,min:0,default:0},paymentStatus:{type:String,enum:['pending','partial','paid','overdue'],default:'pending'},projectHistory:[{projectName:{type:String,trim:true,maxlength:180},status:{type:String,trim:true,maxlength:60},value:{type:Number,min:0},date:{type:Date}}],notes:{type:String,trim:true,maxlength:5000,default:''},createdBy:{type:mongoose.Schema.Types.ObjectId,ref:'Admin'}
+},{timestamps:true});
+clientSchema.pre('validate',function(next){if(!this.clientId)this.clientId=`ANIT-CL-${Date.now().toString(36).toUpperCase()}-${Math.random().toString(36).slice(2,6).toUpperCase()}`;next();});
+export const Client=mongoose.model('Client',clientSchema);

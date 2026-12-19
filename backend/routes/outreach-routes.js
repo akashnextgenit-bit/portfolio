@@ -1,0 +1,16 @@
+import { Router } from 'express';
+import { body, param } from 'express-validator';
+import { requireAuth, requireRole } from '../middleware/auth.js';
+import { validate } from '../middleware/validate.js';
+import { generateDrafts, listOutreachHistory, saveOutreachDraft, scoreAllLeads, scoreOneLead, updateOutreachStatus, sendApprovedOutreach, updateWhatsAppConsent } from '../controllers/outreach-controller.js';
+const router = Router();
+router.use(requireAuth, requireRole('admin','editor'));
+router.post('/score-all', scoreAllLeads);
+router.patch('/:id/whatsapp-consent', [param('id').isMongoId(), body('optedIn').isBoolean(), body('source').optional().isString().isLength({max:300})], validate, updateWhatsAppConsent);
+router.post('/:id/send', [param('id').isMongoId(), body('channel').isIn(['email','whatsapp']), body('ownerApproved').custom(v => v === true), body('subject').optional().isString().isLength({max:250}), body('message').isString().isLength({min:1,max:10000}), body('templateParams').optional().isArray({max:10})], validate, sendApprovedOutreach);
+router.get('/:id/score', param('id').isMongoId(), validate, scoreOneLead);
+router.get('/:id/drafts', param('id').isMongoId(), validate, generateDrafts);
+router.get('/:id/history', param('id').isMongoId(), validate, listOutreachHistory);
+router.post('/:id/drafts', [param('id').isMongoId(), body('channel').isIn(['email','whatsapp','linkedin','follow_up','proposal']), body('message').isString().isLength({min:1,max:10000}), body('subject').optional().isString().isLength({max:250})], validate, saveOutreachDraft);
+router.patch('/:id/history/:messageId', [param('id').isMongoId(), param('messageId').isMongoId(), body('status').isIn(['draft','sent','replied','failed','cancelled']), body('notes').optional().isString().isLength({max:1000})], validate, updateOutreachStatus);
+export default router;

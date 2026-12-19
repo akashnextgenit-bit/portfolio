@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>AI Client Finder | Akash NextGen IT</title>
+<link rel="icon" href="/admin/assets/logo.png">
+<style>
+@font-face{font-family:Inter;src:url(/admin/assets/fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Manrope;src:url(/admin/assets/fonts/manrope-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{--ink:#07102A;--navy:#0E1F4D;--royal:#1257E0;--royal-700:#0E47BC;--sky:#6FA8FF;--success:#13795B;--warning:#8A6100;--error:#B42318;--bg:#F4F6FB;--card:#FFFFFF;--text:#07102A;--text-2:#4A5578;--text-muted:#5A6685;--border:#D8DEEC;--shadow:0 1px 2px #07102A0d,0 8px 24px #07102A0f;--font-display:Manrope,system-ui,sans-serif;--font-body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg)}
+body{font-family:var(--font-body);color:var(--text);font-size:14px;line-height:1.5}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--font-display);margin:0;letter-spacing:-.01em}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radius:8px}
+.hidden{display:none!important}
+.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:14px;padding:12px 24px;flex-wrap:wrap}
+.top img{width:44px;height:44px;border:1px solid var(--border);border-radius:12px;padding:3px;background:#fff}
+.top .name{font-family:var(--font-display);font-weight:700;font-size:16px}
+.top .spacer{flex:1}
+.wrap{max-width:1450px;margin:0 auto;padding:24px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.head h1{font-size:28px;font-weight:700}
+.head p{color:var(--text-muted);margin-top:4px;max-width:70ch}
+.btn{border:1px solid var(--border);background:#fff;border-radius:10px;padding:9px 14px;font-weight:600;cursor:pointer;color:var(--text);text-decoration:none;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn:hover:not(:disabled){border-color:#B8C2DA;box-shadow:var(--shadow)}
+.btn.primary{background:linear-gradient(135deg,var(--royal-700),var(--royal));border-color:transparent;color:#fff}
+.btn.small{padding:6px 10px;font-size:13px}
+.btn:disabled{opacity:.6;cursor:progress}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin-bottom:18px;overflow-x:auto}
+.tabs button{border:0;background:none;padding:10px 14px;cursor:pointer;color:var(--text-2);font-weight:600;border-bottom:2px solid transparent;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--royal-700);border-bottom-color:var(--royal)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);padding:18px;min-width:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-bottom:18px}
+.stat .l{font-size:12.5px;color:var(--text-muted);font-weight:600}
+.stat .v{font-family:var(--font-display);font-size:26px;font-weight:700;margin-top:6px;font-variant-numeric:tabular-nums}
+.stat .s{font-size:12px;color:var(--text-muted);margin-top:2px}
+.progress{height:8px;background:#EEF2F9;border-radius:999px;overflow:hidden;margin-top:10px}
+.progress div{height:100%;background:linear-gradient(90deg,var(--royal),var(--sky));border-radius:999px;transition:width .5s}
+.bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end}
+label{display:block;font-size:12.5px;font-weight:600;color:var(--text-2);margin-bottom:4px}
+.input,select.input,textarea.input{width:100%;height:40px;border:1px solid var(--border);border-radius:10px;padding:0 12px;background:#fff}
+textarea.input{height:auto;min-height:70px;padding:10px 12px}
+.input:focus{outline:none;border-color:var(--royal);box-shadow:0 0 0 3px #1257E01f}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:14px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.muted{color:var(--text-muted);font-size:12.5px}
+.msg{padding:10px 14px;border-radius:10px;background:#EAF3FF;color:#0E3E8C;border:1px solid #BFD8FF;margin-bottom:14px}
+.msg.error{background:#FEF3F2;color:var(--error);border-color:#FECDCA}
+.msg.ok{background:#E7F6EF;color:var(--success);border-color:#B7E4CF}
+.tablebox{overflow-x:auto;border:1px solid var(--border);border-radius:12px}
+table{width:100%;border-collapse:collapse;min-width:980px}
+th{text-align:left;font-size:12px;color:var(--text-muted);font-weight:600;padding:10px 12px;background:#FAFBFE;border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:12px;border-bottom:1px solid #EEF2F9;vertical-align:top}
+.pill{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;background:#EEF4FF;color:var(--royal-700);white-space:nowrap}
+.pill.good{background:#E7F6EF;color:var(--success)}.pill.bad{background:#FEF3F2;color:var(--error)}.pill.warn{background:#FFF7E0;color:var(--warning)}.pill.gray{background:#F1F4F9;color:var(--text-2)}
+.score{font-family:var(--font-display);font-weight:700;font-size:16px}
+.empty{padding:34px;text-align:center;color:var(--text-muted)}
+.pager{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.modal{position:fixed;inset:0;background:#07102A73;display:grid;place-items:center;padding:16px;z-index:50}
+.modal .box{background:#fff;border-radius:18px;max-width:760px;width:100%;max-height:90vh;overflow:auto;padding:22px;box-shadow:0 24px 60px #07102A33}
+.modal h2{font-size:20px;margin-bottom:4px}
+.draft{border:1px solid var(--border);border-radius:12px;padding:14px;margin-top:12px}
+.draft h3{font-size:15px;margin-bottom:8px}
+.draft pre{white-space:pre-wrap;font-family:var(--font-body);font-size:13.5px;margin:0 0 10px;color:var(--text-2)}
+.draft .row{gap:6px}
+.toast{position:fixed;right:18px;bottom:18px;background:var(--ink);color:#fff;padding:12px 16px;border-radius:12px;box-shadow:0 12px 30px #07102A40;z-index:60;max-width:380px}
+.check{display:flex;gap:8px;align-items:center;font-weight:600}
+.note{font-size:12.5px;color:var(--text-muted);margin-top:10px}
+@media(max-width:700px){.wrap{padding:14px}.head h1{font-size:22px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<link rel="stylesheet" href="/admin/assets/portal-nav.css">
+</head>
+<body>
+<header class="top">
+  <img src="/admin/assets/logo.png" alt="" width="44" height="44">
+  <div><div class="name">Akash NextGen IT</div><div class="muted">AI Client Finder</div></div>
+  <div class="spacer"></div>
+  <a class="btn" href="/admin">Dashboard</a>
+  <a class="btn" href="/admin/leads">Lead CRM</a>
+</header>
+
+<main class="wrap">
+  <div class="head">
+    <div>
+      <h1>AI Client Finder</h1>
+      <p>Public business listings from OpenStreetMap, checked against their own websites and scored on evidence. Every score is a prioritisation aid, not a probability of winning work. Review each prospect before you contact them.</p>
+    </div>
+    <div class="row">
+      <button class="btn" id="exportBtn" type="button">Export CSV</button>
+      <button class="btn primary" id="refreshBtn" type="button">Refresh</button>
+    </div>
+  </div>
+
+  <div id="msg" class="msg hidden" role="status" aria-live="polite"></div>
+
+  <section class="stats" aria-label="Discovery statistics" id="stats"></section>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tab-leads" aria-selected="true" aria-controls="panel-leads" data-tab="leads">Prospects</button>
+    <button role="tab" id="tab-search" aria-selected="false" aria-controls="panel-search" data-tab="search">Find &amp; schedule</button>
+    <button role="tab" id="tab-apis" aria-selected="false" aria-controls="panel-apis" data-tab="apis">API manager</button>
+  </div>
+
+  <!-- Prospects -->
+  <section id="panel-leads" role="tabpanel" aria-labelledby="tab-leads" class="card">
+    <div class="filters">
+      <div><label for="q">Search</label><input id="q" class="input" placeholder="Name, city, phone or email" maxlength="80"></div>
+      <div><label for="industry">Industry</label><select id="industry" class="input"><option value="">All industries</option></select></div>
+      <div><label for="leadType">Lead type</label><select id="leadType" class="input"><option value="">All types</option><option value="business">Business</option><option value="college">College / school</option><option value="agency_partner">Agency partner</option></select></div>
+      <div><label for="websiteStatus">Website</label><select id="websiteStatus" class="input"><option value="">Any</option><option value="missing">No website listed</option><option value="broken">Broken</option><option value="unreachable">Unreachable</option><option value="ok">Working</option><option value="unchecked">Not checked yet</option></select></div>
+      <div><label for="leadStatus">Lead status</label><select id="leadStatus" class="input"><option value="">Any</option></select></div>
+      <div><label for="minScore">Minimum score</label><input id="minScore" class="input" type="number" min="0" max="100" placeholder="0"></div>
+      <div><label for="contact">Contact</label><select id="contact" class="input"><option value="">Any</option><option value="email">Valid email format</option><option value="phone">Has phone</option></select></div>
+      <div><label for="sort">Sort by</label><select id="sort" class="input"><option value="score">Score (high first)</option><option value="recent">Newest</option><option value="name">Name A–Z</option></select></div>
+    </div>
+    <div class="row" style="margin-bottom:12px"><button class="btn primary" id="applyBtn" type="button">Apply filters</button><button class="btn" id="clearBtn" type="button">Clear</button><span class="muted" id="count"></span></div>
+    <div class="tablebox">
+      <table>
+        <thead><tr><th scope="col">Business</th><th scope="col">Industry / type</th><th scope="col">Contact (as listed)</th><th scope="col">Website</th><th scope="col">Observations &amp; suggested service</th><th scope="col">Score</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead>
+        <tbody id="rows"><tr><td colspan="8" class="empty">Loading…</td></tr></tbody>
+      </table>
+    </div>
+    <div class="pager"><button class="btn" id="prevBtn" type="button">← Previous</button><span class="muted" id="pageInfo"></span><button class="btn" id="nextBtn" type="button">Next →</button></div>
+    <p class="note">Data: © OpenStreetMap contributors (ODbL). Contact details are shown only as the source published them. Nothing is inferred, and nothing is sent automatically.</p>
+  </section>
+
+  <!-- Find & schedule -->
+  <section id="panel-search" role="tabpanel" aria-labelledby="tab-search" class="card hidden">
+    <h2 style="font-size:18px;margin-bottom:12px">Search one city and industry</h2>
+    <div class="bar">
+      <div><label for="sCity">City</label><input id="sCity" class="input" maxlength="60" value="Pune"></div>
+      <div><label for="sCategory">Industry</label><select id="sCategory" class="input"></select></div>
+      <div><button class="btn primary" id="searchBtn" type="button" style="width:100%">Search now</button></div>
+    </div>
+    <h2 style="font-size:18px;margin:24px 0 12px">Daily discovery</h2>
+    <div class="bar">
+      <div><label for="cEnabled">Automatic runs</label><label class="check" style="height:40px"><input id="cEnabled" type="checkbox"> Enabled</label></div>
+      <div><label for="cTarget">Daily target</label><input id="cTarget" class="input" type="number" min="1" max="200" value="30"></div>
+      <div><label for="cMin">Minimum score</label><input id="cMin" class="input" type="number" min="0" max="100" value="40"></div>
+      <div style="grid-column:span 2"><label for="cCities">Cities (comma separated)</label><input id="cCities" class="input" maxlength="300" placeholder="Pune, Nagpur"></div>
+    </div>
+    <div style="margin-top:12px"><label>Industries to cover</label><div id="cCats" class="filters" style="margin-top:6px"></div></div>
+    <div class="row" style="margin-top:12px"><button class="btn primary" id="saveCfgBtn" type="button">Save settings</button><button class="btn" id="runDailyBtn" type="button">Run daily discovery now</button></div>
+    <p class="note" id="cfgNote"></p>
+    <h2 style="font-size:18px;margin:24px 0 12px">Recent runs</h2>
+    <div class="tablebox"><table style="min-width:720px"><thead><tr><th scope="col">Started</th><th scope="col">Trigger</th><th scope="col">City</th><th scope="col">Industry</th><th scope="col">Status</th><th scope="col">Found</th><th scope="col">Saved</th><th scope="col">Duplicates</th><th scope="col">Note</th></tr></thead><tbody id="runs"></tbody></table></div>
+  </section>
+
+  <!-- API manager -->
+  <section id="panel-apis" role="tabpanel" aria-labelledby="tab-apis" class="card hidden">
+    <p class="muted" style="margin-bottom:12px">Keys are read from backend environment variables only. This screen shows whether each key is present, never its value. The application works without any key.</p>
+    <div class="tablebox"><table style="min-width:1000px"><thead><tr><th scope="col">Provider</th><th scope="col">Purpose</th><th scope="col">Cost</th><th scope="col">Key</th><th scope="col">Limits / terms</th><th scope="col">Connection</th><th scope="col">Enabled</th><th scope="col">Action</th></tr></thead><tbody id="providers"></tbody></table></div>
+  </section>
+</main>
+
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="box">
+    <div class="row" style="justify-content:space-between"><h2 id="modalTitle">Outreach drafts</h2><button class="btn small" id="closeModal" type="button">Close</button></div>
+    <p class="muted">Review every draft before you send it. Nothing is sent automatically.</p>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+<script src="/admin/assets/discovery.js" defer></script>
+<script src="/admin/assets/portal-nav.js" defer></script>
+</body>
+</html>

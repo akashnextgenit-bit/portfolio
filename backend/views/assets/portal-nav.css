@@ -1,0 +1,9 @@
+.portal-bar{position:sticky;top:0;z-index:100;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 18px;background:#07102A;color:#C9D4F0;font:500 13px/1.2 Inter,system-ui,sans-serif}
+.portal-bar a{color:#C9D4F0;text-decoration:none;padding:6px 9px;border-radius:8px}
+.portal-bar a:hover{background:#ffffff14;color:#fff}
+.portal-bar a[aria-current]{background:#1257E033;color:#fff}
+.pb-brand{font-weight:700;color:#fff!important;margin-right:auto}
+.pb-links{display:flex;gap:4px;flex-wrap:wrap}
+.pb-out{border:1px solid #ffffff33;background:transparent;color:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;font:inherit}
+.pb-out:hover{background:#ffffff14}
+@media(max-width:700px){.pb-brand{width:100%}}

@@ -1,0 +1,13 @@
+import { Router } from 'express';
+import { body, param } from 'express-validator';
+import { requireAuth, requireRole } from '../middleware/auth.js';
+import { validate } from '../middleware/validate.js';
+import { listSocialPosts, createSocialPost, updateSocialPost, deleteSocialPost, socialStats } from '../controllers/social-controller.js';
+const r = Router();
+r.use(requireAuth, requireRole('admin','editor'));
+r.get('/stats', socialStats);
+r.get('/', listSocialPosts);
+r.post('/', [body('platform').isIn(['linkedin_founder','linkedin_company','instagram','facebook','youtube','google_business']), body('caption').trim().isLength({min:1,max:10000}), body('status').optional().isIn(['idea','draft','scheduled','published','cancelled'])], validate, createSocialPost);
+r.patch('/:id', [param('id').isMongoId(), body('status').optional().isIn(['idea','draft','scheduled','published','cancelled']), body('caption').optional().isLength({min:1,max:10000})], validate, updateSocialPost);
+r.delete('/:id', param('id').isMongoId(), validate, deleteSocialPost);
+export default r;
